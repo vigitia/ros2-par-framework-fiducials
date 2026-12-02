@@ -10,7 +10,7 @@ DEPTH_SAMPLE_INNER_FRACTION = 0.7
 # Fewer valid depth pixels than this in the inner part: no 3D position, e.g. a marker far away
 MIN_DEPTH_PIXEL_COUNT = 20
 # Less of the inner part with depth than this: no 3D position. Seen live on a cube's side face that
-# the depth camera saw almost edge-on: 13 % valid pixels, and those were the table behind it.
+# the depth camera saw almost edge-on: 13 % valid pixels, and those were the surface behind it.
 MIN_DEPTH_COVERAGE_FRACTION = 0.5
 # A square of edge 1 in solvePnP's IPPE_SQUARE order, which is also OpenCV's marker corner order
 # (clockwise from the top left). The real size comes from the depth, so no marker size is needed.
@@ -33,7 +33,7 @@ def compute_corners_in_camera_space(corners_px, depth_image_m, camera_matrix,
 
     The orientation comes from the marker's square in the colour image (IPPE), the distance from
     the depth inside it. The depth's own tilt is not used for the orientation because it can be
-    far off on steep faces: time-of-flight light also reaches such a face via the table in the
+    far off on steep faces: time-of-flight light also reaches such a face via the surface in the
     corner between them (multipath), e.g. a cube's side face measured 10 degrees too steep. The
     result is a square that lies on the corners' rays. Returns a 4x3 array; None when too little
     of the marker has depth, or the corners are no view of a square.
