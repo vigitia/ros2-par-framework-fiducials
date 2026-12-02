@@ -14,6 +14,22 @@ The authorship of the code is also marked in the source:
 - `Written with the help of Claude Code` on functions or lines it added or changed in
   human-written files.
 
+## 2026-12-02: OpenCV 4.14, marker ids of OpenCV 4 and 5
+
+### What changed
+`requirements.txt` pins `opencv-contrib-python==4.14.0.94` instead of `4.11.0.86`.
+`detect_fiducials` and `detect_fiducials_in_windows` flatten the ids from `detectMarkers` before reading them:
+OpenCV 4 returns them as an (N, 1) array, OpenCV 5 as (N,), where `marker_id[0]` raised `IndexError`.
+
+### Why / alternatives
+4.14 is the newest OpenCV 4 release. All `requirements.txt` of the framework go into one pip install, so every repo
+pins the same version.
+- OpenCV 5.1.0.95 (newest release): tried, rejected. OpenCV 5 numbers the image types differently
+  (`cv2.CV_8UC3` is 64 instead of 16), and ROS's `cv_bridge` is built against OpenCV 4, so every conversion of a
+  colour image fails with `KeyError: 16`.
+- Stay on 4.11.0.86: rejected in favour of the newest 4.x; the framework's OpenCV paths (ArUco detection with every
+  corner refinement, undistortion, homographies, `solvePnP`, JPEG decoding) give identical results with 4.11 and 4.14.
+
 ## 2026-11-20: `extras_require={'test': ['pytest']}` instead of `tests_require`
 
 ### What changed

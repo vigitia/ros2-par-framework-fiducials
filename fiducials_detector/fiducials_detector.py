@@ -176,8 +176,9 @@ class FiducialsDetector:
 
         # detectMarkers returns None when it finds no markers
         if marker_ids is not None:
-            for corners_px, marker_id in zip(marker_corners_px, marker_ids):
-                detected_marker = _create_marker_dict(marker_id[0], corners_px[0])
+            # OpenCV 4 returns the ids as an (N, 1) array, OpenCV 5 as (N,)
+            for corners_px, marker_id in zip(marker_corners_px, marker_ids.reshape(-1)):
+                detected_marker = _create_marker_dict(marker_id, corners_px[0])
                 markers.append(detected_marker)
                 if self.debug:
                     self.detection_accuracy_debugger.on_new_marker(detected_marker['id'])
@@ -210,9 +211,10 @@ class FiducialsDetector:
             if marker_ids is None:
                 continue
             window_origin_px = np.array([left_px, top_px], np.float32)
-            for corners_px, marker_id in zip(marker_corners_px, marker_ids):
+            # OpenCV 4 returns the ids as an (N, 1) array, OpenCV 5 as (N,)
+            for corners_px, marker_id in zip(marker_corners_px, marker_ids.reshape(-1)):
                 frame_corners_px = corners_px[0] + window_origin_px
-                detected_marker = _create_marker_dict(marker_id[0], frame_corners_px)
+                detected_marker = _create_marker_dict(marker_id, frame_corners_px)
                 if not _is_marker_in_list(detected_marker, markers):
                     markers.append(detected_marker)
         return markers

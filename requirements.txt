@@ -1,1 +1,2 @@
-opencv-contrib-python==4.11.0.86
+# Written with the help of Claude Code: newest OpenCV 4; ROS's cv_bridge is built against OpenCV 4
+opencv-contrib-python==4.14.0.94
