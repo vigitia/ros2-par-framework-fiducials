@@ -1,9 +1,8 @@
 # Written with the help of Claude Code
-# This package's entry in the ament index registers the node as a sensor processing node of the
-# ros2-par-framework,
+# An entry in the ament index to indicate that this package is a sensor processing node of the PAR framework.
+# See packages/par-framework-core/README.md of ros2-par-framework, section "Sensor processing nodes", for the full documentation of this entry type in the PAR framework.
 
 display_name: Fiducials Detector
-description: Finds markers (ArUco, Apriltags) in the camera image and publishes their corners in camera pixels. Optional depth.
+description: Finds markers (currently ArUco and Apriltags) in the camera image and publishes their corners in camera pixels. Optional depth.
 
-# Sensor nodes whose output this node reads; started along with it
 required_sensor_nodes: []
